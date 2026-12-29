@@ -44,13 +44,23 @@ class GoogleAuthController extends Controller
             $request->code
         );
 
+        if (isset($token['error'])) {
+            abort(400, 'Google no pudo completar la autorización.');
+        }
+
+        $existingToken = GoogleToken::find(1);
+        $refreshToken = $token['refresh_token'] ?? $existingToken?->refresh_token;
+
+        if (empty($token['access_token']) || empty($token['expires_in']) || empty($refreshToken)) {
+            abort(400, 'Google no devolvió los datos necesarios para guardar la autorización.');
+        }
 
         GoogleToken::updateOrCreate(
             ['id'=>1],
             [
                 'access_token'=>$token['access_token'],
-                'refresh_token'=>$token['refresh_token'],
-                'expires_at'=>now()->addSeconds($token['expires_in'])
+                'refresh_token'=>$refreshToken,
+                'expires_at'=>now()->addSeconds((int) $token['expires_in'])
             ]
         );
 
