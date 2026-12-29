@@ -6,7 +6,7 @@ use App\Models\GoogleToken;
 use Google\Client;
 use Google\Service\Gmail;
 use Google\Service\Gmail\Message;
-use Illuminate\Support\Facades\Log;
+use RuntimeException;
 
 class GmailService
 {
@@ -32,39 +32,34 @@ class GmailService
         $client->setAccessToken([
             'access_token' => $token->access_token,
             'refresh_token' => $token->refresh_token,
-            'expires_in' => 3600,
-            'created' => $token->created_at->timestamp
         ]);
 
-
-        if ($client->isAccessTokenExpired()) {
+        if ($token->expires_at->isPast()) {
+            if (empty($token->refresh_token)) {
+                throw new RuntimeException('El token de Google no tiene refresh token.');
+            }
 
             $newToken = $client->fetchAccessTokenWithRefreshToken(
                 $token->refresh_token
             );
 
-            Log::debug('Respuesta completa de Google', [
-                'response' => $newToken,
-            ]);
-
-
             if (isset($newToken['error'])) {
-                throw new \RuntimeException(
-                    'No fue posible renovar el token de Google: ' .
-                    ($newToken['error_description'] ?? $newToken['error'])
+                throw new RuntimeException(
+                    'Google rechazó la renovación del token: ' . $newToken['error']
                 );
             }
 
-            if (empty($newToken['access_token'])) {
-                throw new \RuntimeException(
-                    'Google no devolvió un access_token al renovar el token.'
-                );
+            if (empty($newToken['access_token']) || empty($newToken['expires_in'])) {
+                throw new RuntimeException('Google no devolvió un token de acceso válido.');
             }
+
+            $client->setAccessToken($newToken);
 
             $token->update([
                 'access_token' => $newToken['access_token'],
+                'refresh_token' => $newToken['refresh_token'] ?? $token->refresh_token,
                 'expires_at' => now()->addSeconds(
-                    $newToken['expires_in'] ?? 3600
+                    (int) $newToken['expires_in']
                 )
             ]);
 

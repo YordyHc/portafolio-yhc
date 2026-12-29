@@ -52,39 +52,25 @@ class GoogleAuthController extends Controller
         );
 
         if (isset($token['error'])) {
-            return response()->json([
-                'success' => false,
-                'error' => $token['error'],
-                'description' => $token['error_description'] ?? null,
-            ], 400);
+            abort(400, 'Google no pudo completar la autorización.');
         }
 
-        if (empty($token['access_token'])) {
-            return response()->json([
-                'success' => false,
-                'error' => 'Google no devolvió access_token.',
-            ], 400);
-        }
+        $existingToken = GoogleToken::find(1);
+        $refreshToken = $token['refresh_token'] ?? $existingToken?->refresh_token;
 
-        if (empty($token['refresh_token'])) {
-            return response()->json([
-                'success' => false,
-                'error' => 'Google no devolvió refresh_token.',
-            ], 400);
+        if (empty($token['access_token']) || empty($token['expires_in']) || empty($refreshToken)) {
+            abort(400, 'Google no devolvió los datos necesarios para guardar la autorización.');
         }
 
         GoogleToken::updateOrCreate(
             ['id' => 1],
             [
                 'access_token' => $token['access_token'],
-                'refresh_token' => $token['refresh_token'],
-                'expires_at' => now()->addSeconds(
-                    $token['expires_in'] ?? 3600
-                ),
+                'refresh_token' => $refreshToken,
+                'expires_at' => now()->addSeconds((int) $token['expires_in'])
             ]
         );
 
         return 'Cuenta Gmail conectada correctamente';
     }
-
 }
