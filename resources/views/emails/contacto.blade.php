@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
     <meta charset="UTF-8">
     <title>Contacto profesional</title>
@@ -11,8 +12,8 @@
         <tr>
             <td align="center">
 
-                <table width="600" cellpadding="0" cellspacing="0" 
-                       style="background:#ffffff; border-radius:12px; overflow:hidden; box-shadow:0 4px 15px rgba(0,0,0,0.08);">
+                <table width="600" cellpadding="0" cellspacing="0"
+                    style="background:#ffffff; border-radius:12px; overflow:hidden; box-shadow:0 4px 15px rgba(0,0,0,0.08);">
 
                     <!-- Encabezado -->
                     <tr>
@@ -36,29 +37,28 @@
                             </p>
 
                             <p>
-                                Mi nombre es <strong>Yordy Huaman Cruz</strong>, soy <strong>Desarrollador Full Stack</strong> 
-                                enfocado en la creación de aplicaciones web y soluciones digitales que ayuden a 
-                                optimizar procesos y mejorar la experiencia de los usuarios.
+                                Mi nombre es <strong>Yordy Huaman Cruz</strong>, soy <strong>Desarrollador Full Stack</strong>
+                                enfocado en la creación de aplicaciones web y soluciones digitales.
                             </p>
 
                             <p>
-                                Trabajo con tecnologías como <strong>React, HTML, CSS, JavaScript, Laravel, PHP y MySQL</strong>, 
+                                Trabajo con tecnologías como <strong>Laravel, ASP.NET, React, Angular, MySQL y PostreSQL</strong>,
                                 desarrollando sistemas modernos, escalables y orientados a las necesidades de cada proyecto.
                             </p>
 
                             <p>
-                                Muchas gracias por ponerse en contacto conmigo. 
-                                He recibido su mensaje y agradezco la oportunidad de conversar sobre posibles 
+                                Muchas gracias por ponerse en contacto conmigo.
+                                He recibido su mensaje y agradezco la oportunidad de conversar sobre posibles
                                 oportunidades profesionales.
                             </p>
 
                             <p>
-                                Quedo atento a sus comentarios y a cualquier información adicional que necesite 
+                                Quedo atento a sus comentarios y a cualquier información adicional que necesite
                                 sobre mi perfil profesional, experiencia o proyectos desarrollados.
                             </p>
 
                             <p>
-                                Será un gusto poder conversar sobre cómo puedo aportar con mis conocimientos 
+                                Será un gusto poder conversar sobre cómo puedo aportar con mis conocimientos
                                 y habilidades a los objetivos de su organización.
                             </p>
 
@@ -78,20 +78,20 @@
 
                             <br><br>
 
-                            <a href="https://www.linkedin.com/authwall?trk=bf&trkInfo=AQGoSbYRvzM6JwAAAZ-Qi8lgWPhtj8ccMj0jt0vqrdEYeLZWv0rFmga0bJfO_k4EGNHld4wO_ZG3lv5XBC9UKDsrMbOSWebufw6GgHJDkjtNa4E7_0sK0SVC7BgxrEt8kDe9wKI=&original_referer=&sessionRedirect=https%3A%2F%2Fwww.linkedin.com%2Fin%2Fyordy-fidencio-huaman-cruz-55b60632b" 
-                            style="color:#2563eb; text-decoration:none;">
+                            <a href="https://www.linkedin.com/authwall?trk=bf&trkInfo=AQGoSbYRvzM6JwAAAZ-Qi8lgWPhtj8ccMj0jt0vqrdEYeLZWv0rFmga0bJfO_k4EGNHld4wO_ZG3lv5XBC9UKDsrMbOSWebufw6GgHJDkjtNa4E7_0sK0SVC7BgxrEt8kDe9wKI=&original_referer=&sessionRedirect=https%3A%2F%2Fwww.linkedin.com%2Fin%2Fyordy-fidencio-huaman-cruz-55b60632b"
+                                style="color:#2563eb; text-decoration:none;">
                                 LinkedIn
                             </a>
                             &nbsp;|&nbsp;
 
-                            <a href="https://github.com/YordyHc" 
-                            style="color:#2563eb; text-decoration:none;">
+                            <a href="https://github.com/YordyHc"
+                                style="color:#2563eb; text-decoration:none;">
                                 GitHub
                             </a>
                             &nbsp;|&nbsp;
 
-                            <a href="https://yordyhc-portafolio.vercel.app" 
-                            style="color:#2563eb; text-decoration:none;">
+                            <a href="https://yordyhc-portafolio.vercel.app"
+                                style="color:#2563eb; text-decoration:none;">
                                 Portafolio
                             </a>
 
@@ -103,4 +103,5 @@
         </tr>
     </table>
 </body>
+
 </html>
